@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Huginn’s Gate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Uncial+Antiqua&family=Cormorant+Garamond:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ice:#bfe9f5;--frost:#e9f6fb;--gold:#e8c36a;--night:#070b17;--panel:rgba(10,18,36,.72);--line:rgba(159,216,232,.35);--bad:#ff8a8a;--good:#8fe3b0;
+--head:"Uncial Antiqua","Palatino Linotype",Georgia,serif;--body:"Cormorant Garamond",Georgia,serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--night);color:var(--frost);font-family:var(--body);font-size:1.15rem;overflow-x:hidden}
+.sky{position:fixed;inset:0;z-index:0;background:linear-gradient(#050816 0%,#0c1b36 55%,#173a52 100%);overflow:hidden}
+.stars{position:absolute;inset:0;background-image:radial-gradient(1.5px 1.5px at 20px 30px,#fff,transparent),radial-gradient(1px 1px at 90px 140px,#cfe,transparent),radial-gradient(1.5px 1.5px at 160px 70px,#fff,transparent),radial-gradient(1px 1px at 230px 180px,#fff,transparent);background-size:260px 220px;animation:tw 4s ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.4}to{opacity:1}}
+.aurora{position:absolute;left:-20%;width:140%;height:50%;filter:blur(55px);opacity:.55;mix-blend-mode:screen;animation:sway 14s ease-in-out infinite alternate}
+.a1{top:0;background:linear-gradient(90deg,transparent,#2cffb0,#2ab7ff,transparent)}
+.a2{top:8%;background:linear-gradient(90deg,transparent,#8a5cff,#2cffb0,transparent);animation-duration:19s;animation-direction:alternate-reverse;opacity:.4}
+@keyframes sway{from{transform:translateX(-8%) skewX(-8deg) scaleY(.8)}to{transform:translateX(8%) skewX(8deg) scaleY(1.2)}}
+.mtn{position:absolute;bottom:0;left:0;width:100%;height:42%}
+#snow{position:absolute;inset:0;width:100%;height:100%}
+.rune{position:absolute;font-family:var(--head);color:var(--ice);opacity:.18;animation:float linear infinite}
+@keyframes float{from{transform:translateY(110vh) rotate(0)}to{transform:translateY(-20vh) rotate(25deg)}}
+.crow{position:absolute;top:18%;left:-80px;width:56px;animation:fly 26s linear infinite}
+.crow.c2{top:30%;width:38px;animation-duration:34s;animation-delay:-12s}
+@keyframes fly{to{transform:translateX(calc(100vw + 160px)) translateY(-40px)}}
+.crow svg{animation:flap .5s ease-in-out infinite alternate;transform-origin:center}
+@keyframes flap{to{transform:scaleY(.6)}}
+main{position:relative;z-index:1;max-width:480px;margin:0 auto;padding:28px 16px 48px}
+header{text-align:center;margin-bottom:18px}
+h1{font-family:var(--head);font-weight:400;font-size:clamp(2rem,9vw,2.8rem);margin:0;letter-spacing:.04em;color:var(--frost);text-shadow:0 0 18px rgba(120,220,255,.6);animation:glow 4s ease-in-out infinite alternate}
+@keyframes glow{to{text-shadow:0 0 30px rgba(120,255,200,.9)}}
+.sub{color:var(--gold);letter-spacing:.2em;font-size:.95rem;text-transform:uppercase}
+.grp{margin-top:8px;font-size:.85rem;color:var(--ice);opacity:.9}.grp span{font-family:var(--head);letter-spacing:.12em;color:var(--gold);text-transform:none;font-size:.95rem}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:22px;backdrop-filter:blur(10px);box-shadow:0 10px 40px rgba(0,0,0,.5);animation:rise .9s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+.tabs{display:flex;margin-bottom:18px;border-bottom:1px solid var(--line)}
+.tabs button{flex:1;background:none;border:0;color:var(--ice);font-family:var(--head);font-size:1.05rem;padding:10px;border-bottom:2px solid transparent}
+.tabs button.on{color:var(--gold);border-bottom-color:var(--gold)}
+label{display:block;margin:12px 0 4px;font-weight:700;color:var(--ice)}
+input{width:100%;padding:11px 12px;background:rgba(5,10,22,.8);border:1px solid var(--line);border-radius:4px;color:var(--frost);font:inherit}
+input:focus{outline:2px solid var(--gold)}
+.go{margin-top:18px;width:100%;padding:12px;border:1px solid var(--gold);background:linear-gradient(#3a2f12,#201a0a);color:var(--gold);font-family:var(--head);font-size:1.05rem;letter-spacing:.08em;border-radius:4px;transition:.25s}
+.go:hover{box-shadow:0 0 18px rgba(232,195,106,.5);transform:translateY(-1px)}
+.msg{min-height:1.5em;margin-top:12px;text-align:center;font-weight:700}
+.msg.bad{color:var(--bad);animation:shake .4s}.msg.good{color:var(--good)}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.hide{display:none}
+.hall{text-align:center}.hall h2{font-family:var(--head);font-weight:400;color:var(--gold)}
+.vault{margin-top:18px}
+.vault summary{cursor:pointer;color:var(--ice);font-family:var(--head)}
+pre{background:rgba(0,0,0,.45);border:1px solid var(--line);padding:10px;border-radius:4px;overflow-x:auto;font-size:.8rem;line-height:1.4;color:#cfeaf5;max-height:260px}
+.log{font-size:.95rem;max-height:140px;overflow:auto;padding-left:18px}
+.small{font-size:.9rem;color:#a9c4d0;margin-top:10px}
+.sm{background:none;border:1px solid var(--line);color:var(--ice);border-radius:4px;padding:5px 10px;font:inherit;font-size:.9rem}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true">
+  <div class="stars"></div><div class="aurora a1"></div><div class="aurora a2"></div>
+  <canvas id="snow"></canvas><div id="runes"></div>
+  <svg class="crow" viewBox="0 0 64 32"><path fill="#02040a" d="M0 16 Q16 4 32 14 Q48 4 64 16 Q48 12 32 22 Q16 12 0 16Z"/></svg>
+  <svg class="crow c2" viewBox="0 0 64 32"><path fill="#02040a" d="M0 16 Q16 4 32 14 Q48 4 64 16 Q48 12 32 22 Q16 12 0 16Z"/></svg>
+  <svg class="mtn" viewBox="0 0 1200 300" preserveAspectRatio="none"><path fill="#0d2238" d="M0 300V170L140 80l120 110 130-130 150 150 120-90 170 130 140-100 170 120V300Z"/><path fill="#060e1c" d="M0 300V230L110 150l110 90 160-120 150 140 140-80 170 110 160-90 200 100V300Z"/><path fill="#e9f6fb" opacity=".8" d="M140 80l-30 30 20-6 14 12 16-14 14 8zM390 60l-32 34 22-6 14 12 18-14 12 8z"/></svg>
+</div>
+
+<main>
+  <header>
+    <div class="sub">ᚺᚢᚷᛁᚾ · the raven’s oath</div>
+    <h1>Huginn’s Gate</h1>
+    <div class="sub grp">ᚠᛚᚢᚴᚴᚱ ᚠᛁᚢᚱᛁᚱ · made by Group 4<br><span>Gert af Flokki IV</span></div>
+  </header>
+
+  <section class="card" id="auth">
+    <div class="tabs" role="tablist">
+      <button class="on" id="tUp" role="tab">Sign Up</button>
+      <button id="tIn" role="tab">Sign In</button>
+    </div>
+    <div id="fUp">
+      <label for="uU">Username</label><input id="uU" autocomplete="off">
+      <label for="uP">Password</label><input id="uP" type="password" autocomplete="new-password">
+      <label for="uC">Confirm password</label><input id="uC" type="password" autocomplete="new-password">
+      <button class="go" id="bUp">Forge Account</button>
+    </div>
+    <div id="fIn" class="hide">
+      <label for="iU">Username</label><input id="iU" autocomplete="off">
+      <label for="iP">Password</label><input id="iP" type="password" autocomplete="current-password">
+      <button class="go" id="bIn">Enter the Hall</button>
+    </div>
+    <div class="msg" id="msg" role="status"></div>
+  </section>
+
+  <section class="card hall hide" id="hall">
+    <h2>Skål, <span id="who"></span>!</h2>
+    <p>The ravens have verified your hash. You may enter Valhalla.</p>
+    <button class="go" id="bOut">Leave the Hall</button>
+  </section>
+
+  <details class="card vault" open>
+    <summary>ᛉ The Vault: inspect stored data</summary>
+    <p class="small">Only the salt and PBKDF2 hash are saved. No plaintext password exists anywhere.</p>
+    <pre id="dump">{}</pre>
+    <button class="sm" id="bClr">Clear all accounts</button>
+    <p class="small">Event log</p>
+    <ol class="log" id="log"></ol>
+    <p class="small">...</p>
+  </details>
+</main>
+
+<script>
+
+(function(){
+  var svg='<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><path fill="#0b0f1a" stroke="#9fd8e8" stroke-width="1.2" d="M1 12 L9 10 C12 5 19 5 21 10 C27 11 31 16 31 23 L24 20 L28 29 L19 24 C13 26 7 22 8 16 Z"/><circle cx="11" cy="11" r="1.4" fill="#e8c36a"/></svg>';
+  var c='url("data:image/svg+xml,'+encodeURIComponent(svg)+'") 2 12, auto';
+  var s=document.createElement('style');s.textContent='*,*:hover{cursor:'+c+' !important}';document.head.appendChild(s);
+})();
+
+
+var ITER=210000, KEY='huginn_users', enc=new TextEncoder();
+var b64=function(buf){return btoa(String.fromCharCode.apply(null,new Uint8Array(buf)))};
+var unb64=function(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0)})};
+async function hashPw(pw,salt,iter){
+  var k=await crypto.subtle.importKey('raw',enc.encode(pw),'PBKDF2',false,['deriveBits']);
+  return b64(await crypto.subtle.deriveBits({name:'PBKDF2',salt:salt,iterations:iter,hash:'SHA-256'},k,256));
+}
+function same(a,b){if(a.length!==b.length)return false;var r=0;for(var i=0;i<a.length;i++)r|=a.charCodeAt(i)^b.charCodeAt(i);return r===0}
+var mem={};
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||mem}catch(e){return mem}}
+function save(u){mem=u;try{localStorage.setItem(KEY,JSON.stringify(u))}catch(e){}}
+
+
+var $=function(i){return document.getElementById(i)};
+function say(t,ok){var m=$('msg');m.className='msg '+(ok?'good':'bad');m.textContent=t;void m.offsetWidth}
+function log(t){var li=document.createElement('li');li.textContent=new Date().toLocaleTimeString()+' – '+t;$('log').prepend(li)}
+function show(){$('dump').textContent=JSON.stringify(load(),null,2)}
+function tab(up){$('fUp').classList.toggle('hide',!up);$('fIn').classList.toggle('hide',up);$('tUp').classList.toggle('on',up);$('tIn').classList.toggle('on',!up);say('',true)}
+$('tUp').onclick=function(){tab(true)};$('tIn').onclick=function(){tab(false)};
+
+$('bUp').onclick=async function(){
+  var u=$('uU').value.trim().toLowerCase(),p=$('uP').value,c=$('uC').value,all=load();
+  if(u.length<3)return say('Username needs at least 3 characters.');
+  if(p.length<8)return say('Password needs at least 8 characters.');
+  if(p!==c)return say('Passwords do not match.');
+  if(all[u]){log('Sign up failed: "'+u+'" already exists');return say('That name is already taken.')}
+  var salt=crypto.getRandomValues(new Uint8Array(16));
+  all[u]={salt:b64(salt),iterations:ITER,algorithm:'PBKDF2-SHA256',hash:await hashPw(p,salt,ITER),created:new Date().toISOString()};
+  save(all);show();log('Account created for "'+u+'" (password hashed)');
+  say('Account successfully created! Now sign in.',true);
+  $('uU').value=$('uP').value=$('uC').value='';
+};
+
+$('bIn').onclick=async function(){
+  var u=$('iU').value.trim().toLowerCase(),p=$('iP').value,rec=load()[u];
+  var salt=rec?unb64(rec.salt):crypto.getRandomValues(new Uint8Array(16));
+  var h=await hashPw(p,salt,rec?rec.iterations:ITER);
+  if(rec&&same(h,rec.hash)){
+    log('Login successful for "'+u+'"');$('who').textContent=u;
+    $('auth').classList.add('hide');$('hall').classList.remove('hide');$('iP').value='';
+  }else{
+    log('Login denied: '+(rec?'hash mismatch (wrong password)':'unregistered username'));
+    say('Login denied. Invalid username or password.');
+  }
+};
+$('bOut').onclick=function(){$('hall').classList.add('hide');$('auth').classList.remove('hide');tab(false);log('Signed out')};
+$('bClr').onclick=function(){save({});try{localStorage.removeItem(KEY)}catch(e){}mem={};show();log('All accounts cleared')};
+show();
+
+
+(function(){
+  var cv=$('snow'),x=cv.getContext('2d'),f=[],W,H;
+  function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight}rs();addEventListener('resize',rs);
+  for(var i=0;i<110;i++)f.push({x:Math.random()*2000,y:Math.random()*1000,r:Math.random()*2.4+.6,v:Math.random()*.8+.3,d:Math.random()*6});
+  (function t(){x.clearRect(0,0,W,H);x.fillStyle='rgba(255,255,255,.85)';
+    f.forEach(function(s){s.y+=s.v;s.d+=.01;s.x+=Math.sin(s.d)*.5;if(s.y>H){s.y=-5;s.x=Math.random()*W}
+      x.beginPath();x.arc(s.x%W,s.y,s.r,0,6.3);x.fill()});requestAnimationFrame(t)})();
+  var R='ᚠᚢᚦᚨᚱᚲᚷᚹᚺᚾᛁᛃᛇᛈᛉᛊᛏᛒᛖᛗᛚᛜᛞᛟ',h=$('runes');
+  for(var j=0;j<14;j++){var e=document.createElement('span');e.className='rune';e.textContent=R[Math.floor(Math.random()*R.length)];
+    e.style.left=Math.random()*100+'%';e.style.fontSize=(24+Math.random()*40)+'px';e.style.animationDuration=(25+Math.random()*30)+'s';e.style.animationDelay=(-Math.random()*40)+'s';h.appendChild(e)}
+})();
+</script>
+</body>
+</html>
